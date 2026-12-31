@@ -5,11 +5,16 @@
 <link rel="icon" href="icon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
 </head><body>
-<header><nav><a href="#lab">Prompt Lab</a><a href="#modules">Lessons</a><a href="#checks">Quizzes</a><a href="#progress">Progress</a><a href="#settings">Settings</a></nav></header>
+<header><a class="brand" href="index.html">AI Tech Hub</a><span id="score"></span><nav aria-label="Sections"><a href="#lab">Prompt Lab</a><a href="#modules">Lessons</a><a href="#checks">Quizzes</a><a href="#progress">Progress</a><a href="#settings">Settings</a></nav></header>
 <main>
-<h1>Learn how AI works</h1>
+<div class="hero"><div><h1>Learn how AI works</h1>
 <p>Lessons and practice for grades 9 to 12. Try a prompt first.</p>
+<a class="cta" href="#lab">Try a prompt</a></div>
+<figure><p>The cat sat on the <mark>?</mark></p>
+<ul><li style="--p:62%">mat</li><li style="--p:24%">sofa</li><li style="--p:8%">roof</li></ul>
+<figcaption>A language model guesses the next word from likelihoods. These are made up to show the idea.</figcaption></figure></div>
 <div id="app" aria-busy="true"><div class="skeleton"></div><div class="skeleton"></div></div>
 <noscript><p>Turn on JavaScript to use the lessons.</p></noscript>
 <h2 id="settings">Settings</h2>
