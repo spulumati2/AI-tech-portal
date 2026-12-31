@@ -1,0 +1,26 @@
+// Lessons, quizzes, prompts and scenarios. The last number marks the right option (from 0).
+const MODS=[
+{t:"AI foundations",badge:"Pattern Finder",l:[
+["Machine learning vs. traditional code","In traditional code, a person writes the rules: “if the email contains FREE PRIZE, mark it spam.” In machine learning, a program gets many labeled examples and adjusts itself to find patterns that separate them. Its quality depends on the training data."],
+["Language models and tokens","A large language model predicts the next token, a word or piece of a word, based on patterns in huge amounts of text. “Unbelievable” might be split into several tokens. Repeating this prediction builds whole answers."],
+["Myths to drop","“It thinks like me”: it produces likely text, and fluent writing is not proof of understanding. “It’s always right”: it can invent facts. “It’s neutral”: it can repeat biases in its data."]],
+q:[["Which is machine learning?",["A programmer writes every spam rule","A model learns spam patterns from labeled emails","A list sorted alphabetically"],1],["What does a language model mainly do?",["Looks up verified facts","Understands you like a friend","Predicts likely next tokens"],2],["An AI answer sounds very confident. What now?",["Check it against a reliable source","Trust it","Ask it to sound surer"],0]]},
+{t:"Practical tools and study techniques",badge:"Study Strategist",l:[
+["Study guides and self-testing","Paste your own notes and ask for a guide organized by topic. Then ask: “Quiz me one question at a time and wait for my answer.” Recalling answers yourself is what builds memory. Check the guide against your class materials. Tools to know: chatbots (ChatGPT, Gemini), source-based study helpers (NotebookLM), tutors (Khanmigo), coding assistants (GitHub Copilot) and writing checkers (Grammarly). Check each tool’s age limit and your school’s rules first."],
+["Socratic questions and outlines","Try: “Don’t give me the answer. Ask guiding questions until I can explain it.” For essays, brainstorm angles together, then choose your thesis and write it yourself, if your teacher allows AI brainstorming."],
+["Debugging code and formulas","Share what you expected, what happened, the error and your attempt. Ask for a hint first. Test the fix and explain it in your own words."]],
+q:[["Best way to study for a bio test?",["Read an AI summary once","Have AI quiz you and answer from memory","Have AI do the review sheet"],1],["Your code crashes. What should you share?",["Expected result, error and your attempt","Just “it’s broken”","Your school login"],0],["A strong prompt includes…",["As few words as possible","Lots of “please”","Context, a goal and constraints"],2]]},
+{t:"Ethics and academic integrity",badge:"Integrity Guardian",l:[
+["Honor codes and transparency","Rules differ by school, class and assignment. Check first. If AI helped, say how, for example: “I used [tool] on [date] to quiz myself and check my outline.” Use the MLA or APA format your teacher asks for."],
+["Bias and hallucinations","Models can treat groups unfairly because of skewed data. They can also hallucinate: fake quotes, statistics or sources. Open every source and confirm it says what was claimed."],
+["Privacy and teamwork","Don’t paste names, grades, addresses, passwords, health details or private school information, yours or anyone’s. In group work, agree on AI use together."]],
+q:[["AI gives you a perfect citation. You…",["Paste it in","Find the source and read it","Change the date"],1],["Which is safe to paste?",["A classmate’s grades","Your home address","A practice paragraph with no personal details"],2],["The assignment says nothing about AI. You…",["Ask your teacher","Assume anything goes","Use it secretly"],0]]}];
+const PROMPTS=[
+["History","Tell me about the Civil War.","I’m in 10th grade studying causes of the US Civil War. Ask me 5 questions, one at a time, then tell me what I missed.","Gives level, topic, format and keeps you doing the recall."],
+["Coding","Fix my code.","My Python loop should sum 1 to 10 but prints 45. Here it is: for i in range(1,10). Give a hint, not the answer.","States expected and actual results and asks for a hint."],
+["Essay","Write my essay about social media.","Here is my thesis on social media and sleep. Give two counterarguments I should address. Don’t write any of the essay.","You keep authorship and set a clear limit."]];
+const SCEN=[
+["Group project: a teammate pasted AI text into your shared slides, unchecked. The class requires disclosure.",["Leave it, it’s their slide","Talk with the team, verify, rewrite and disclose","Delete their slide without telling them"],1,"Everyone shares responsibility. Fix it openly together."],
+["Research paper: a great statistic from a chatbot has no source you can find.",["Leave it out or replace it with a verified one","Cite the chatbot as the original study","Guess a likely source"],0,"An unverifiable number may be invented."],
+["Coding assignment: AI help is allowed for debugging only. It is 11 p.m. and nothing works.",["Ask for the whole program","Copy a friend’s file","Ask for a hint on your error and note the help"],2,"That stays inside the rule. Asking for an extension is fine too."]];
+const RANKS=[[0,"Curator"],[100,"Prompt Explorer"],[220,"AI Strategist"],[350,"Ethical Webmaster"]];

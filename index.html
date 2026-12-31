@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Tech Hub</title>
+<link rel="icon" href="icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><nav><a href="#lab">Prompt Lab</a><a href="#modules">Lessons</a><a href="#checks">Quizzes</a><a href="#progress">Progress</a><a href="#settings">Settings</a></nav></header>
+<main>
+<h1>Learn how AI works</h1>
+<p>Lessons and practice for grades 9 to 12. Try a prompt first.</p>
+<div id="app" aria-busy="true"><div class="skeleton"></div><div class="skeleton"></div></div>
+<noscript><p>Turn on JavaScript to use the lessons.</p></noscript>
+<h2 id="settings">Settings</h2>
+<div class="card">
+<p><label>Theme <select id="theme"><option value="">Match device</option><option value="light">Light</option><option value="dark">Dark</option></select></label></p>
+<p>Progress stays in this browser.</p><button id="reset">Reset progress</button>
+</div>
+</main>
+<footer><a href="sources.html">Sources</a> &nbsp; <a href="legal.html">Terms and privacy</a></footer>
+<div id="status" role="status"></div>
+<script src="content.js"></script><script src="app.js"></script>
+</body></html>
