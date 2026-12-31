@@ -1,5 +1,4 @@
 const KEY = "aihub1", TOTAL = 24;
-const RANK_LIST = RANKS;
 const ART = [
   '<path d="M20 50h60l40-30h60M80 50l40 30h60M180 20l40 30-40 30M220 50h60"/>',
   '<path d="M40 15h90v70H40zM55 35h60M55 50h60M55 65h35M170 50h70M215 30l25 20-25 20"/>',
@@ -9,11 +8,11 @@ const $ = s => document.querySelector(s);
 const load = key => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
 const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
 
-let done = load(KEY) || {}, pick = {}, missed = {}, open = {}, tab = 0, message = "";
+let done = load(KEY) || {}, pick = {}, missed = {}, open = {}, tab = 0, message = "", hide;
 
 const xp = () => Object.values(done).reduce((a, b) => a + b, 0);
 const count = prefix => Object.keys(done).filter(k => k.startsWith(prefix)).length;
-const rank = () => RANK_LIST.filter(r => xp() >= r[0]).pop()[1];
+const rank = () => RANKS.filter(r => xp() >= r[0]).pop()[1];
 const badges = () => [
   ...MODS.map((m, i) => [m.badge, count("q" + i) === 3]),
   ["Prompt Pro", count("p") === 3],
@@ -23,12 +22,15 @@ const badges = () => [
 const bar = (n, max, label) =>
   `<span class="bar" role="progressbar" aria-label="${label}" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${n}"><i style="width:${n / max * 100}%"></i></span>`;
 
+// Tab 1 shows the strong prompt first so its position is not a giveaway.
+const order = i => i === 1 ? [2, 1] : [1, 2];
+
 // Keys: l = lesson, q = quiz, p = prompt, s = scenario
 const answer = key => {
   const t = key[0], i = +key[1];
   if (t === "q") return MODS[i].q[+key[2]][2];
   if (t === "s") return SCEN[i][2];
-  return i === 1 ? 0 : 1;
+  return order(i).indexOf(2); // the strong prompt is PROMPTS[i][2]
 };
 const options = (key, list) => list.map((text, j) =>
   `<button class="option" data-key="${key}" data-j="${j}" aria-pressed="${pick[key] === j}">${text}</button>`).join("");
@@ -43,7 +45,7 @@ const fold = (id, title, body) =>
 
 function lab() {
   const p = PROMPTS[tab], key = "p" + tab;
-  const choices = tab === 1 ? [p[2], p[1]] : [p[1], p[2]];
+  const choices = order(tab).map(n => p[n]);
   return `<h2 id="lab">Prompt Lab</h2><div class="card">
     ${PROMPTS.map((x, i) => `<button data-tab="${i}" aria-pressed="${i === tab}">${x[0]}</button>`).join("")}
     <p>Which prompt helps you learn more?</p>${options(key, choices)}${feedback(key, p[3])}</div>`;
@@ -84,7 +86,10 @@ function render() {
   const focus = d.key ? `[data-key="${d.key}"][data-j="${d.j}"]` : d.lesson ? `[data-lesson="${d.lesson}"]` : d.tab ? `[data-tab="${d.tab}"]` : "";
   $("#app").innerHTML = lab() + lessons() + quizzes() + progress();
   $("#app").removeAttribute("aria-busy");
-  $("#status").textContent = `${rank()}, ${xp()} XP. ${message}`;
+  $("#score").textContent = `${rank()}, ${xp()} XP`;
+  $("#status").textContent = message;
+  clearTimeout(hide);
+  hide = setTimeout(() => { $("#status").textContent = message = ""; }, 4000);
   if (focus) $(focus)?.focus({ preventScroll: true });
 }
 
@@ -93,7 +98,7 @@ function award(key, points) {
   done[key] = points;
   save(KEY, done);
   save(KEY + "-date", Date.now());
-  message = `Added ${points} XP.`;
+  message = `Added ${points} XP. You have ${xp()} XP.`;
 }
 
 $("#app").addEventListener("click", e => {
@@ -114,15 +119,22 @@ $("#app").addEventListener("click", e => {
 $("#app").addEventListener("toggle", e => { open[e.target.dataset.id] = e.target.open; }, true);
 
 let armed = false;
-$("#reset").addEventListener("click", e => {
-  if (!armed) { armed = true; e.target.textContent = "Press again to erase"; return; }
-  done = {}; pick = {}; missed = {}; armed = false; message = "Progress erased.";
+const reset = $("#reset");
+const disarm = () => { armed = false; reset.textContent = "Reset progress"; };
+reset.addEventListener("blur", disarm);
+reset.addEventListener("click", () => {
+  if (!armed) { armed = true; reset.focus(); reset.textContent = "Press again to erase"; return; }
+  done = {}; pick = {}; missed = {}; message = "Progress erased.";
   try { localStorage.removeItem(KEY); localStorage.removeItem(KEY + "-date"); } catch {}
-  e.target.textContent = "Reset progress";
+  disarm();
   render();
 });
 
-const setTheme = value => { document.documentElement.dataset.theme = value; $("#theme").value = value; };
-setTheme(load("aihub-theme") || "");
-$("#theme").addEventListener("change", e => { setTheme(e.target.value); save("aihub-theme", e.target.value); });
+$("#theme").value = document.documentElement.dataset.theme || "";
+$("#theme").addEventListener("change", e => {
+  document.documentElement.dataset.theme = e.target.value;
+  save("aihub-theme", e.target.value);
+});
 render();
+// Sections are built by script, so a link such as index.html#checks has to scroll after rendering.
+if (location.hash) $(location.hash.replace(/[^#\w-]/g, ""))?.scrollIntoView();
